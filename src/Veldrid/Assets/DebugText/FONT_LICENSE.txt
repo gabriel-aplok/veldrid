@@ -1,0 +1,6 @@
+The embedded 8x8 bitmap font is derived from font8x8_basic by Daniel Hepper.
+
+Author: Daniel Hepper <daniel@hepper.net>
+License: Public Domain
+
+Based on font8x8.h by Marcel Sondaar and IBM public domain VGA fonts.

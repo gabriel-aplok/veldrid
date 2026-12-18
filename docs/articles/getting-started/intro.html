@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started | Veldrid Documentation</title>
+  <meta name="description" content="Build, test, and run the Veldrid samples from a local checkout.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="../../assets/veldrid-icon.svg">
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <a class="brand" href="../../index.html" aria-label="Veldrid Docs home">
+          <img class="brand__logo" src="../../assets/veldrid-icon.svg" width="32" height="32" alt="">
+          <span class="brand__text">
+            <span class="brand__name">Veldrid</span>
+            <span class="brand__suffix">Docs</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a class="site-nav__link" href="../../index.html">Home</a>
+          <a class="site-nav__link" href="../intro.html">Introduction</a>
+          <a class="site-nav__link" href="intro.html" aria-current="page">Getting Started</a>
+          <a class="site-nav__link" href="../../index.html#backends">Backends</a>
+        </nav>
+      </div>
+      <div class="site-header__actions">
+        <a class="btn btn-secondary header-cta" href="https://github.com/gabriel-aplok/veldrid">GitHub</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu" data-nav-toggle>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div id="nav-panel" class="mobile-nav" hidden data-nav-panel>
+      <nav class="container mobile-nav__inner" aria-label="Mobile">
+        <a class="mobile-nav__link" href="../../index.html">Home</a>
+        <a class="mobile-nav__link" href="../intro.html">Introduction</a>
+        <a class="mobile-nav__link" href="intro.html" aria-current="page">Getting Started</a>
+        <a class="mobile-nav__link" href="../../index.html#backends">Backends</a>
+        <a class="btn btn-secondary" href="https://github.com/gabriel-aplok/veldrid">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="container docs-layout">
+    <aside class="sidebar">
+      <p class="sidebar-title">Getting Started</p>
+      <ul class="sidebar-nav">
+        <li><a href="../intro.html">Introduction</a></li>
+        <li><a href="intro.html" aria-current="page">Getting Started</a></li>
+        <li><a href="#build">Build the solution</a></li>
+        <li><a href="#select-backends">Select backends</a></li>
+        <li><a href="#test">Run tests</a></li>
+        <li><a href="#sample">Run the sample</a></li>
+        <li><a href="#hosting">Create a window and device</a></li>
+      </ul>
+    </aside>
+
+    <article class="docs-content">
+      <p class="breadcrumb"><a href="../../index.html">Home</a> / Getting Started</p>
+      <h1>Getting Started</h1>
+
+      <p>This page shows how to build, test, and run the desktop sample from a local checkout. Commands use PowerShell syntax.</p>
+
+      <h2 id="build">Prerequisites</h2>
+      <p>You need the .NET 10 SDK. Open a terminal in the repository root before you run the commands on this page.</p>
+
+      <h2>Build the solution</h2>
+      <p>Run this command to build the solution in Debug configuration:</p>
+      <pre><code data-language="shell">dotnet build src\Veldrid.slnx -c Debug</code></pre>
+      <p>The command builds the core library, backend integrations, samples, benchmarks, and tests.</p>
+
+      <h2 id="select-backends">Select backends</h2>
+      <p>By default the build compiles Direct3D 11, Vulkan, and OpenGL. Set <code>VeldridBackends</code> to build only the backends you need. <code>OpenGL</code> also enables OpenGL ES.</p>
+      <pre><code data-language="shell">dotnet build src\Veldrid.slnx -c Debug -p:VeldridBackends=D3D11</code></pre>
+      <p>Custom builds use separate <code>bin</code> and <code>bin\obj</code> folders, so they do not overwrite the default build. Add <code>-p:VeldridBackends=Vulkan+OpenGL</code> to Android sample builds to omit Direct3D 11 and DXGI.</p>
+
+      <h2 id="test">Run tests</h2>
+      <p>If you use Windows, run the Direct3D 11 tests with this command:</p>
+      <pre><code data-language="shell">dotnet test src\Veldrid.Tests\Veldrid.Tests.csproj --filter "Backend=D3D11"</code></pre>
+      <p>Other backends use the same filter with a different backend name. Use a backend that is available on your system.</p>
+
+      <h2 id="sample">Run the sample</h2>
+      <p>Run the desktop demo with this command:</p>
+      <pre><code data-language="shell">dotnet run --project src\NeoDemo\NeoDemo.csproj</code></pre>
+      <p>The demo loads models and textures with <code>Veldrid.StbImage</code> and renders them through the selected Veldrid backend.</p>
+
+      <h2 id="hosting">Create a window and graphics device</h2>
+      <p>Use <code>Veldrid.Hosting</code> to create a window and graphics device for any supported graphics backend. Use <code>Veldrid.SDL3</code> as the window backend.</p>
+      <pre><code data-language="csharp">using Veldrid.Hosting;
+using Veldrid.SDL3;
+using Veldrid.Windowing;
+
+using Sdl3WindowSystem windowSystem = new Sdl3WindowSystem();
+using VeldridHost host = VeldridHost.Create(
+    windowSystem,
+    new WindowOptions
+    {
+        Title = "My App",
+        Theme = WindowTheme.Dark
+    },
+    new GraphicsDeviceOptions(),
+    GraphicsBackend.Direct3D11);</code></pre>
+      <p>The host owns the window and graphics device. Dispose the host before you dispose the window system. Use <code>GraphicsDeviceHost.Create</code> when your application manages window lifetime directly.</p>
+
+      <h2>Android sample</h2>
+      <p>The Android sample is not part of <code>Veldrid.slnx</code>. It needs the .NET Android workload and a connected device. It uses <code>Sdl3AndroidActivity</code>, <code>Sdl3WindowSystem</code>, and <code>VeldridHost</code>, handles touch input, and recreates the graphics device after Android pause and resume. See the <a href="https://github.com/gabriel-aplok/veldrid#android-sample">Android sample section in the README</a> for setup commands.</p>
+
+      <div class="docs-callout">
+        <p>NativeAOT publish on Windows needs the MSVC C++ linker from the Visual Studio Desktop Development with C++ workload. The CI workflow runs the NativeAOT publish and run steps on a Windows runner.</p>
+      </div>
+
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="../intro.html">Introduction</a>
+        <a href="../../index.html">Home</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="../../index.html" aria-label="Veldrid Docs home">
+            <img class="brand__logo" src="../../assets/veldrid-icon.svg" width="40" height="40" alt="">
+            <span class="brand__text">
+              <span class="brand__name">Veldrid</span>
+              <span class="brand__suffix">Docs</span>
+            </span>
+          </a>
+          <div class="footer-meta">
+            <p>Open source under the MIT License.</p>
+            <p>Copyright Gabriel Aplok 2026 - present</p>
+          </div>
+        </div>
+        <div class="footer-columns">
+          <div class="footer-column">
+            <h2 class="footer-heading">Documentation</h2>
+            <ul class="footer-links">
+              <li><a class="footer-link" href="../intro.html">Introduction</a></li>
+              <li><a class="footer-link" href="intro.html">Getting Started</a></li>
+              <li><a class="footer-link" href="https://mellinoe.github.io/veldrid-docs/api/Veldrid.html">API reference</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h2 class="footer-heading">Project</h2>
+            <ul class="footer-links">
+              <li><a class="footer-link" href="https://github.com/gabriel-aplok/veldrid">GitHub repository</a></li>
+              <li><a class="footer-link" href="https://github.com/gabriel-aplok/veldrid/blob/main/LICENSE">License</a></li>
+              <li><a class="footer-link" href="https://mellinoe.github.io/veldrid-docs/">Original documentation</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

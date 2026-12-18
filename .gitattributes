@@ -1,0 +1,55 @@
+# Normalize text files in the index. Checkout line endings per type below.
+* text=auto
+
+# Windows line endings for Visual Studio and .NET build files.
+*.sln text eol=crlf
+*.slnx text eol=crlf
+*.csproj text eol=crlf
+*.props text eol=crlf
+*.targets text eol=crlf
+*.cs text diff=csharp eol=crlf
+*.resx text eol=crlf
+*.manifest text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# POSIX line endings for scripts and configuration text.
+*.sh text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.glsl text eol=lf
+*.hlsl text eol=lf
+*.comp text eol=lf
+*.vert text eol=lf
+*.frag text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.editorconfig text eol=lf
+NuGet.Config text eol=lf
+
+# Binary files.
+*.png binary
+*.dds binary
+*.bin binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.exe binary
+*.pdb binary
+*.lib binary
+*.nupkg binary
+*.snupkg binary
+*.spv binary
+*.a binary
+*.ar binary

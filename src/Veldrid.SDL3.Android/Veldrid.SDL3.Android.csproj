@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DocumentationFile Condition="'$(ProduceDocumentation)' == 'true' Or '$(Configuration)' == 'Release'">$(BinDir)\$(AssemblyName).xml</DocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Veldrid.SDL3\Veldrid.SDL3.csproj" />
+    <ProjectReference Include="..\Veldrid.Windowing\Veldrid.Windowing.csproj" />
+    <PackageReference Include="SDL3-CS.Android" Version="$(Sdl3Version)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <Description>Android SDL3 activity support for Veldrid.</Description>
+    <PackageTags>SDL3 Android Activity Window Input</PackageTags>
+  </PropertyGroup>
+
+</Project>

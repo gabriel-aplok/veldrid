@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationId>dev.veldrid.sample</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <TrimMode>full</TrimMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Shaders\Cube.vert.spv" LogicalName="Cube.vert.spv" />
+    <EmbeddedResource Include="Shaders\Cube.frag.spv" LogicalName="Cube.frag.spv" />
+    <EmbeddedResource Include="Shaders\Cube.gles.vert" LogicalName="Cube.gles.vert" />
+    <EmbeddedResource Include="Shaders\Cube.gles.frag" LogicalName="Cube.gles.frag" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Veldrid\Veldrid.csproj" />
+    <ProjectReference Include="..\Veldrid.Hosting\Veldrid.Hosting.csproj" />
+    <ProjectReference Include="..\Veldrid.SDL3.Android\Veldrid.SDL3.Android.csproj" />
+    <ProjectReference Include="..\Veldrid.SDL3\Veldrid.SDL3.csproj" />
+    <ProjectReference Include="..\Veldrid.Windowing\Veldrid.Windowing.csproj" />
+  </ItemGroup>
+</Project>

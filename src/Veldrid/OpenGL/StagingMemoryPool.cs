@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+namespace Veldrid.OpenGL;
+
+internal unsafe sealed class StagingMemoryPool : IDisposable
+{
+    private const uint MinimumCapacity = 128;
+
+    private readonly List<StagingBlock> _storage;
+    private readonly List<uint> _availableBlocks;
+    private object _lock = new object();
+    private bool _disposed;
+
+    public StagingMemoryPool()
+    {
+        _storage = new List<StagingBlock>();
+        _availableBlocks = new List<uint>();
+    }
+
+    public StagingBlock Stage(IntPtr source, uint sizeInBytes)
+    {
+        Rent(sizeInBytes, out StagingBlock block);
+        Unsafe.CopyBlock(block.Data, source.ToPointer(), sizeInBytes);
+        return block;
+    }
+
+    public StagingBlock Stage(byte[] bytes)
+    {
+        Rent((uint)bytes.Length, out StagingBlock block);
+        Marshal.Copy(bytes, 0, (IntPtr)block.Data, bytes.Length);
+        return block;
+    }
+
+    public StagingBlock GetStagingBlock(uint sizeInBytes)
+    {
+        Rent(sizeInBytes, out StagingBlock block);
+        return block;
+    }
+
+    public StagingBlock RetrieveById(uint id)
+    {
+        return _storage[(int)id];
+    }
+
+    private void Rent(uint size, out StagingBlock block)
+    {
+        lock (_lock)
+        {
+            for (int i = _availableBlocks.Count - 1; i >= 0; i--)
+            {
+                int index = (int)_availableBlocks[i];
+                StagingBlock current = _storage[index];
+                if (current.Capacity >= size)
+                {
+                    _availableBlocks.RemoveAt(i);
+                    current.SizeInBytes = size;
+                    block = current;
+                    _storage[index] = current;
+                    return;
+                }
+            }
+
+            Allocate(size, out block);
+        }
+    }
+
+    private void Allocate(uint sizeInBytes, out StagingBlock stagingBlock)
+    {
+        uint capacity = Math.Max(MinimumCapacity, sizeInBytes);
+        IntPtr ptr = Marshal.AllocHGlobal((int)capacity);
+        uint id = (uint)_storage.Count;
+        stagingBlock = new StagingBlock(id, (void*)ptr, capacity, sizeInBytes);
+        _storage.Add(stagingBlock);
+    }
+
+    public void Free(StagingBlock block)
+    {
+        lock (_lock)
+        {
+            if (!_disposed)
+            {
+                Debug.Assert(block.Id < _storage.Count);
+                _availableBlocks.Add(block.Id);
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        lock (_lock)
+        {
+            _availableBlocks.Clear();
+            foreach (StagingBlock block in _storage)
+            {
+                Marshal.FreeHGlobal((IntPtr)block.Data);
+            }
+            _storage.Clear();
+            _disposed = true;
+        }
+    }
+}
+
+internal unsafe struct StagingBlock
+{
+    public readonly uint Id;
+    public readonly void* Data;
+    public readonly uint Capacity;
+    public uint SizeInBytes;
+
+    public StagingBlock(uint id, void* data, uint capacity, uint size)
+    {
+        Id = id;
+        Data = data;
+        Capacity = capacity;
+        SizeInBytes = size;
+    }
+}

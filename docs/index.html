@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veldrid Documentation</title>
+  <meta name="description" content="Documentation home for Veldrid, a low-level graphics and compute library for .NET.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="assets/veldrid-icon.svg">
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header" data-site-header>
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <a class="brand" href="index.html" aria-label="Veldrid Docs home">
+          <img class="brand__logo" src="assets/veldrid-icon.svg" width="32" height="32" alt="">
+          <span class="brand__text">
+            <span class="brand__name">Veldrid</span>
+            <span class="brand__suffix">Docs</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a class="site-nav__link" href="index.html" aria-current="page">Home</a>
+          <a class="site-nav__link" href="articles/intro.html">Introduction</a>
+          <a class="site-nav__link" href="articles/getting-started/intro.html">Getting Started</a>
+          <a class="site-nav__link" href="#backends">Backends</a>
+        </nav>
+      </div>
+      <div class="site-header__actions">
+        <a class="btn btn-secondary header-cta" href="https://github.com/gabriel-aplok/veldrid">GitHub</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu" data-nav-toggle>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div id="nav-panel" class="mobile-nav" hidden data-nav-panel>
+      <nav class="container mobile-nav__inner" aria-label="Mobile">
+        <a class="mobile-nav__link" href="index.html" aria-current="page">Home</a>
+        <a class="mobile-nav__link" href="articles/intro.html">Introduction</a>
+        <a class="mobile-nav__link" href="articles/getting-started/intro.html">Getting Started</a>
+        <a class="mobile-nav__link" href="#backends">Backends</a>
+        <a class="btn btn-secondary" href="https://github.com/gabriel-aplok/veldrid">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="container hero__layout">
+        <div class="hero__copy">
+          <h1 class="hero__title">Veldrid</h1>
+          <p class="hero__lede">A low-level graphics and compute library for .NET. One API for Direct3D 11, Vulkan, OpenGL, and OpenGL ES across supported platforms.</p>
+          <div class="button-row">
+            <a class="btn btn-primary btn-lg" href="articles/intro.html">Introduction</a>
+            <a class="btn btn-secondary btn-lg" href="articles/getting-started/intro.html">Getting Started</a>
+          </div>
+          <p class="hero__note">Build with the .NET 10 SDK. Read the <a href="articles/getting-started/intro.html">build steps</a> in the getting started guide.</p>
+        </div>
+
+        <aside class="render-panel" aria-label="Veldrid render path">
+          <p class="render-panel__title mono"><span>Render path</span><span>.NET 10</span></p>
+          <div class="render-step">
+            <strong>Application</strong>
+            <code>CommandList</code>
+          </div>
+          <div class="render-link" aria-hidden="true"></div>
+          <div class="render-step render-step--active">
+            <strong>Veldrid API</strong>
+            <code>SubmitCommands</code>
+          </div>
+          <div class="render-link" aria-hidden="true"></div>
+          <div class="render-step">
+            <strong>Native backend</strong>
+            <code>Silk.NET 2.23.0</code>
+          </div>
+          <div class="render-backends" aria-label="Supported backends">
+            <span>Direct3D 11</span>
+            <span>Vulkan</span>
+            <span>OpenGL 3</span>
+            <span>OpenGL ES 3</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="start" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Start reading</h2>
+          <p class="section-lede">Read the introduction for an overview. Use Getting Started for build and test commands.</p>
+        </div>
+
+        <ol class="doc-index">
+          <li>
+            <div>
+              <h3><a href="articles/intro.html">Introduction to Veldrid</a></h3>
+              <p>Learn what Veldrid provides, which backends it supports, and how this fork differs from the original project.</p>
+            </div>
+            <a class="doc-index__link" href="articles/intro.html">Read article</a>
+          </li>
+          <li>
+            <div>
+              <h3><a href="articles/getting-started/intro.html">Getting Started Tutorial</a></h3>
+              <p>Install the .NET 10 SDK, build the solution, run focused tests, and start the desktop sample.</p>
+            </div>
+            <a class="doc-index__link" href="articles/getting-started/intro.html">Open tutorial</a>
+          </li>
+          <li>
+            <div>
+              <h3><a href="https://mellinoe.github.io/veldrid-docs/api/Veldrid.html">API Documentation</a></h3>
+              <p>Browse the original Veldrid API reference. Local API pages are not generated yet.</p>
+            </div>
+            <a class="doc-index__link" href="https://mellinoe.github.io/veldrid-docs/api/Veldrid.html">Open reference</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="backends" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">One API, several native libraries</h2>
+          <p class="section-lede">A backend implements rendering and compute calls for one native graphics API.</p>
+        </div>
+
+        <div class="backend-table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Backend</th>
+                <th scope="col">Bindings</th>
+                <th scope="col">Platforms and use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Direct3D 11</td>
+                <td><code>Silk.NET.Direct3D11</code></td>
+                <td>Windows. Supports rendering, compute, fences, and swapchain presentation.</td>
+              </tr>
+              <tr>
+                <td>Vulkan</td>
+                <td><code>Silk.NET.Vulkan</code></td>
+                <td>Windows, Linux, macOS through MoltenVK, and Android. Supports native Android surfaces.</td>
+              </tr>
+              <tr>
+                <td>OpenGL 3</td>
+                <td><code>Silk.NET.OpenGL</code></td>
+                <td>Windows, Linux, and macOS. Uses managed command entry lists.</td>
+              </tr>
+              <tr>
+                <td>OpenGL ES 3</td>
+                <td><code>Silk.NET.OpenGL</code></td>
+                <td>Android. Uses EGL and Android native windows.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Build from source</h2>
+          <p class="section-lede">Run this from the repository root with the .NET 10 SDK installed. It builds the libraries, samples, benchmarks, and tests.</p>
+        </div>
+        <pre class="section-code"><code data-language="shell">dotnet build src\Veldrid.slnx -c Debug</code></pre>
+      </div>
+    </section>
+
+    <section id="fork" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Modern bindings with familiar names</h2>
+          <p class="section-lede">This fork keeps the Veldrid package and namespace names. It targets .NET 10, uses Silk.NET for native bindings, and removes the Metal backend.</p>
+        </div>
+
+        <div class="principle-grid">
+          <article class="principle">
+            <h3 class="principle__title">.NET 10</h3>
+            <p class="principle__body">All core projects target .NET 10. Graphics bindings use Silk.NET 2.23.0. AOT compatibility is marked where the public API allows it.</p>
+          </article>
+          <article class="principle">
+            <h3 class="principle__title">SDL3 windowing</h3>
+            <p class="principle__body">Windowing uses SDL3 through <code>Veldrid.SDL3</code>, with backend-neutral window interfaces and a host layer.</p>
+          </article>
+          <article class="principle">
+            <h3 class="principle__title">Metal removed</h3>
+            <p class="principle__body">The Metal backend and bindings are removed. On macOS, Vulkan runs through MoltenVK.</p>
+          </article>
+          <article class="principle">
+            <h3 class="principle__title">Veldrid.StbImage</h3>
+            <p class="principle__body">Image loading uses StbImageSharp for 2D textures and cubemaps. The old ImageSharp package is removed.</p>
+          </article>
+          <article class="principle">
+            <h3 class="principle__title">Android</h3>
+            <p class="principle__body">The Android sample uses managed SDLActivity, supports Vulkan and OpenGL ES, and handles touch input and lifecycle events.</p>
+          </article>
+          <article class="principle">
+            <h3 class="principle__title">MIT License</h3>
+            <p class="principle__body">Veldrid uses the MIT License with original and fork copyright lines.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="index.html" aria-label="Veldrid Docs home">
+            <img class="brand__logo" src="assets/veldrid-icon.svg" width="40" height="40" alt="">
+            <span class="brand__text">
+              <span class="brand__name">Veldrid</span>
+              <span class="brand__suffix">Docs</span>
+            </span>
+          </a>
+          <div class="footer-meta">
+            <p>Open source under the MIT License.</p>
+            <p>Copyright Gabriel Aplok 2026 - present</p>
+          </div>
+        </div>
+        <div class="footer-columns">
+          <div class="footer-column">
+            <h2 class="footer-heading">Documentation</h2>
+            <ul class="footer-links">
+              <li><a class="footer-link" href="articles/intro.html">Introduction</a></li>
+              <li><a class="footer-link" href="articles/getting-started/intro.html">Getting Started</a></li>
+              <li><a class="footer-link" href="https://mellinoe.github.io/veldrid-docs/api/Veldrid.html">API reference</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h2 class="footer-heading">Project</h2>
+            <ul class="footer-links">
+              <li><a class="footer-link" href="https://github.com/gabriel-aplok/veldrid">GitHub repository</a></li>
+              <li><a class="footer-link" href="https://github.com/gabriel-aplok/veldrid/blob/main/LICENSE">License</a></li>
+              <li><a class="footer-link" href="https://mellinoe.github.io/veldrid-docs/">Original documentation</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

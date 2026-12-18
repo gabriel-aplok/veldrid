@@ -1,0 +1,68 @@
+<Project>
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <RepositoryRootDirectory>$(MSBuildThisFileDirectory)</RepositoryRootDirectory>
+    <BinDir>$(RepositoryRootDirectory)bin</BinDir>
+    <VeldridBackends Condition="'$(VeldridBackends)' == ''">D3D11+Vulkan+OpenGL</VeldridBackends>
+    <_VeldridBackendsNormalized>$(VeldridBackends.Replace(' ', '').Replace(',', '+'))</_VeldridBackendsNormalized>
+    <VeldridBackendOutputSuffix Condition="'$(_VeldridBackendsNormalized)' != 'D3D11+Vulkan+OpenGL'">-$([System.String]::Copy('$(_VeldridBackendsNormalized)').Replace('+', '-'))</VeldridBackendOutputSuffix>
+    <ExcludeD3D11 Condition="'$(ExcludeD3D11)' == '' and !$(_VeldridBackendsNormalized.ToUpperInvariant().Contains('D3D11'))">true</ExcludeD3D11>
+    <ExcludeVulkan Condition="'$(ExcludeVulkan)' == '' and !$(_VeldridBackendsNormalized.ToUpperInvariant().Contains('VULKAN'))">true</ExcludeVulkan>
+    <ExcludeOpenGL Condition="'$(ExcludeOpenGL)' == '' and !$(_VeldridBackendsNormalized.ToUpperInvariant().Contains('OPENGL'))">true</ExcludeOpenGL>
+    <OutputPath>$([System.IO.Path]::GetFullPath('$(RepositoryRootDirectory)bin\$(Configuration)'))\$(MSBuildProjectName)$(VeldridBackendOutputSuffix)</OutputPath>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetFullPath('$(RepositoryRootDirectory)bin\obj\$(MSBuildProjectName)$(VeldridBackendOutputSuffix)'))\</BaseIntermediateOutputPath>
+    <PackageOutputPath>$(BinDir)\Packages\$(Configuration)$(VeldridBackendOutputSuffix)</PackageOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <SlangcVersion>2026.24.0</SlangcVersion>
+    <SilkNetVersion>2.23.0</SilkNetVersion>
+    <Sdl3Version>3.4.20</Sdl3Version>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <Copyright>Copyright (c) 2017 Eric Mellino and Veldrid contributors. Copyright (c) 2026 gabriel-aplok and contributors.</Copyright>
+    <Authors>Eric Mellino; gabriel-aplok</Authors>
+    <RepositoryUrl>https://github.com/gabriel-aplok/veldrid</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/gabriel-aplok/veldrid</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <IsWindows Condition="'$(OS)' == 'Windows_NT'">true</IsWindows>
+    <IsMacOS Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::OSX)))' == 'true'">true</IsMacOS>
+    <IsLinux Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Linux)))' == 'true'">true</IsLinux>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <NerdbankGitVersioningVersion>3.10.94</NerdbankGitVersioningVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Nerdbank.GitVersioning" Version="$(NerdbankGitVersioningVersion)">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

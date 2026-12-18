@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Veldrid\Veldrid.csproj" />
+    <PackageReference Include="Slangc.NET" Version="$(SlangcVersion)" />
+    <ProjectReference Include="..\Veldrid.SPIRV\Veldrid.SPIRV.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <Description>Slang shader compiler integration for Veldrid. Compiles Slang, HLSL, and GLSL source to backend shaders.</Description>
+    <PackageTags>3D Graphics Direct3D DirectX Vulkan OpenGL Core Standard Game Shader Slang</PackageTags>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+<Solution>
+  <Project Path="NeoDemo/NeoDemo.csproj" />
+  <Project Path="Veldrid.AotSample/Veldrid.AotSample.csproj" />
+  <Project Path="Veldrid.Benchmarks/Veldrid.Benchmarks.csproj" />
+  <Project Path="Veldrid.ImGui/Veldrid.ImGui.csproj" />
+  <Project Path="Veldrid.Hosting/Veldrid.Hosting.csproj" />
+  <Project Path="Veldrid.RenderDoc/Veldrid.RenderDoc.csproj" />
+  <Project Path="Veldrid.SDL3/Veldrid.SDL3.csproj" />
+  <Project Path="Veldrid.Slang/Veldrid.Slang.csproj" />
+  <Project Path="Veldrid.SPIRV/Veldrid.SPIRV.csproj" />
+  <Project Path="Veldrid.StbImage/Veldrid.StbImage.csproj" />
+  <Project Path="Veldrid.Windowing/Veldrid.Windowing.csproj" />
+  <Project Path="Veldrid.Tests/Veldrid.Tests.csproj" />
+  <Project Path="Veldrid.Utilities/Veldrid.Utilities.csproj" />
+  <Project Path="Veldrid.VirtualReality.Sample/Veldrid.VirtualReality.Sample.csproj" />
+  <Project Path="Veldrid.VirtualReality/Veldrid.VirtualReality.csproj" />
+  <Project Path="Veldrid/Veldrid.csproj" />
+</Solution>

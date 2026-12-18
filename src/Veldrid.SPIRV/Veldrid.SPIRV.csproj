@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Veldrid\Veldrid.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="runtimes\win-x64\native\libveldrid-spirv.dll" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="runtimes/win-x64/native" />
+    <Content Include="runtimes\win-x86\native\libveldrid-spirv.dll" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="runtimes/win-x86/native" />
+    <Content Include="runtimes\linux-x64\native\libveldrid-spirv.so" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="runtimes/linux-x64/native" />
+    <Content Include="runtimes\osx-x64\native\libveldrid-spirv.dylib" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="runtimes/osx-x64/native" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <Description>Veldrid integration for the SPIRV-Cross native library. Cross-compiles SPIR-V bytecode into HLSL, GLSL, ESSL, and MSL shaders for use with Veldrid.</Description>
+    <PackageTags>3D Graphics Direct3D DirectX Vulkan OpenGL Metal Core Standard Game</PackageTags>
+  </PropertyGroup>
+
+</Project>
